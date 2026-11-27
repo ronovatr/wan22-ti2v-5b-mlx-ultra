@@ -1,6 +1,6 @@
 # Wan 2.2 TI2V-5B MLX-Ultra
 
-Mixed-bit quantization scripts, parity benchmarks, and 32 GB Mac fixes for Wan 2.2 TI2V-5B and UMT5-XXL on Apple Silicon (MLX), paired with [ronovatr/mlx-video-ultra](https://github.com/ronovatr/mlx-video-ultra) (an MIT fork of [Blaizzy/mlx-video](https://github.com/Blaizzy/mlx-video)).
+Mixed-bit quantization scripts, parity benchmarks, and 32 GB Mac fixes for Wan 2.2 TI2V-5B and UMT5-XXL on Apple Silicon (MLX), paired with [ronovatr/mlx-video-ultra](https://github.com/ronovatr/mlx-video-ultra) (an MIT fork of [Blaizzy/mlx-video](https://github.com/Blaizzy/mlx-video)). Pre-quantized weights: [ronovatr/Wan2.2-TI2V-5B-MLX-Ultra](https://huggingface.co/ronovatr/Wan2.2-TI2V-5B-MLX-Ultra).
 
 The mixed-bit recipes (`q4-ultra`, `q6-ultra`, `q8-ultra`, `group_size=32`) use AWQ channel smoothing, Clip-GPTQ, and validation-gated Error-Compensating Ridge (EC-Ridge) alignment. On a 32 GB Mac mini, the recommended `q6-ultra` DiT (4.79 GiB) + `q8max` T5 (5.95 GiB) stack totals 10.74 GiB vs 19.90 GiB for bf16, matches bf16 at 24.92 dB PSNR / 0.9369 SSIM on 40-step same-noise T2V, and renders native 1280x704x81 with 0 swapouts.
 
@@ -115,7 +115,7 @@ Not fast on a base Mac mini (compute-bound at 1280x704), but fits cleanly withou
 
 ## Re-quantizing from bf16
 
-Pre-quantized weights are hosted on Hugging Face. To reproduce from a bf16 checkpoint locally:
+Pre-quantized weights are hosted at [ronovatr/Wan2.2-TI2V-5B-MLX-Ultra](https://huggingface.co/ronovatr/Wan2.2-TI2V-5B-MLX-Ultra). To reproduce from a bf16 checkpoint locally:
 
 ```bash
 python scripts/wan_max_quant.py --bf16-dir ./models/Wan2.2-TI2V-5B-MLX-bf16 --out-base ./models --preset q4-ultra
