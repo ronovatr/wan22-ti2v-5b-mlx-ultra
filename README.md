@@ -141,4 +141,5 @@ python scripts/t5_distill_qat.py --student ./models/t5_encoder_q4ultra.safetenso
 
 Base model weights: Alibaba Wan Team (`Wan-AI/Wan2.2-TI2V-5B`) and Google (`google/umt5-xxl`), Apache-2.0.
 MLX runtime: upstream `Blaizzy/mlx-video` (MIT; upstream copyright notice preserved in the fork).
-Scripts and patches in this repo: MIT (`LICENSE`).
+Scripts and patches in this repo: MITNC-1.0 (`LICENSE`, `LicenseRef-MITNC-1.0` — MIT + No Claude,
+source-available, not OSI open source; excludes Anthropic, PBC, its affiliates and systems from any rights).
